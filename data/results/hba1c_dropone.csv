@@ -1,0 +1,18 @@
+kind,dropped,dR2_loss
+nutrient,CARB,0.0069
+nutrient,TFAT,0.0025
+nutrient,PROT,0.0019
+nutrient,SUGR,0.0004
+nutrient,POTA,0.0003
+nutrient,SFAT,0.0001
+nutrient,ADD_SUGARS,-0.0001
+nutrient,CALC,-0.0001
+nutrient,IRON,-0.0002
+nutrient,FIBE,-0.0002
+nutrient,CHOL,-0.0003
+nutrient,SODI,-0.0006
+nutrient,VD,-0.0007
+group,"Fats (TFAT, SFAT, CHOL)",0.0047
+group,"Carbs (CARB, SUGR, ADD_SUGARS, FIBE)",0.0079
+group,"Micronutrients (SODI, VD, CALC, IRON, POTA)",-0.0019
+group,"Macros (CARB, TFAT, PROT)",0.007

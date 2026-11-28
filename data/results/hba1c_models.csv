@@ -1,0 +1,6 @@
+model,key,n_features,R2,RMSE,MAE,dR2_vs_B0,lo_vs_B0,hi_vs_B0,result_vs_B0,dR2_vs_label,lo_vs_label,hi_vs_label,result_vs_label
+Baseline (controls only),B0,0,0.0878,0.5774,0.3312,,,,reference,,,,
+FDA label,Label,13,0.094,0.5755,0.3297,0.0061,0.0009,0.0115,better,,,,reference
+Expert heuristic,Heuristic,13,0.0867,0.5778,0.3318,-0.0011,-0.0065,0.0043,no clear difference,,,,
+Data-selected (all prediction),Selected,13,0.0859,,,-0.0019,-0.0119,0.0079,no clear difference,-0.008,-0.016,-0.0003,worse
+All 83 features (ceiling),B1,83,0.0885,0.5772,0.3336,0.0006,-0.0083,0.0099,no clear difference,,,,

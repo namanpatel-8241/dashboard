@@ -1,0 +1,7 @@
+model,key,n_features,R2,RMSE,MAE,dR2_vs_B0,lo_vs_B0,hi_vs_B0,result_vs_B0,dR2_vs_label,lo_vs_label,hi_vs_label,result_vs_label
+Baseline (controls only),B0,0,0.0989,0.0936,0.0733,,,,reference,-0.0078,-0.0151,-0.0006,worse
+FDA label,Label,13,0.1067,0.0932,0.0728,0.0078,0.0006,0.0151,better,,,,reference
+Expert heuristic,Heuristic,13,0.1093,0.0931,0.0728,0.0104,0.0014,0.0187,better,0.0027,-0.0068,0.0115,no clear difference
+Data-selected (all prediction),Selected,13,0.1337,0.0918,0.0716,0.0347,0.0203,0.0474,better,0.027,0.0139,0.0384,better
+Cost-aware knee,Knee,13,0.1261,0.0922,0.0718,0.0272,0.0144,0.0381,better,0.0194,0.0085,0.0289,better
+All 83 features (ceiling),B1,83,0.1298,0.092,0.0717,0.0309,0.0162,0.045,better,0.0231,0.0108,0.0354,better
