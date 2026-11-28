@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nutrients &amp; Health Outcome</title>
+
+    <!-- stlite runs Streamlit entirely in the browser (Pyodide/WebAssembly), so this
+         page can be hosted as static files on GitHub Pages. Keep the two versions in sync. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.8.1/build/stlite.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@stlite/browser@1.8.1/build/stlite.js"></script>
+
+    <style>
+      body { margin: 0; background: #ffffff; font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+      #status { padding: 3rem 1.5rem; color: #6b7785; text-align: center; }
+      #status.error { color: #b5656b; }
+    </style>
+  </head>
+  <body>
+    <div id="status">Loading dashboard&hellip; the first load downloads Python and scikit-learn (this can take 20&ndash;60 seconds).</div>
+    <div id="root"></div>
+
+    <script type="module">
+      // ---- Edit these lists when you add files ---------------------------------
+      // Every Python file the app imports must be listed here (paths relative to this page).
+      const APP_FILES = [
+        "app.py",
+        "config.py",
+        "data_loader.py",
+        "theme.py",
+        "tabs/__init__.py",
+        "tabs/overview.py",
+        "tabs/eda.py",
+        "tabs/model.py",
+        "tabs/clustering.py",
+        ".streamlit/config.toml",
+      ];
+      // Loaded if present (a 404 is fine: the app falls back to demo data).
+      const OPTIONAL_FILES = ["data/nutrition_data.csv"];
+      // Packages installed in the browser. Do not list streamlit.
+      const REQUIREMENTS = ["pandas", "numpy", "scikit-learn", "plotly"];
+      // --------------------------------------------------------------------------
+
+      const status = document.getElementById("status");
+
+      async function fetchText(path, required) {
+        const res = await fetch(path, { cache: "no-cache" });
+        if (!res.ok) {
+          if (required) throw new Error(`Could not load ${path} (HTTP ${res.status})`);
+          return null;
+        }
+        return res.text();
+      }
+
+      try {
+        const files = [];
+        for (const path of APP_FILES) files.push([path, await fetchText(path, true)]);
+        for (const path of OPTIONAL_FILES) {
+          const text = await fetchText(path, false);
+          if (text !== null) files.push([path, text]);
+        }
+
+        // Build the <streamlit-app> element in JS so code is set via textContent
+        // (no HTML escaping problems with characters like < and &).
+        const app = document.createElement("streamlit-app");
+        for (const [name, text] of files) {
+          const el = document.createElement("app-file");
+          el.setAttribute("name", name);
+          if (name === "app.py") el.setAttribute("entrypoint", "");
+          el.textContent = text;
+          app.appendChild(el);
+        }
+        const req = document.createElement("app-requirements");
+        req.textContent = REQUIREMENTS.join("\n");
+        app.appendChild(req);
+
+        document.getElementById("root").appendChild(app);
+      } catch (err) {
+        status.textContent = String(err);
+        status.className = "error";
+        console.error(err);
+      }
+    </script>
+  </body>
+</html>
