@@ -31,10 +31,11 @@
         "tabs/overview.py",
         "tabs/eda.py",
         "tabs/model.py",
-        "tabs/clustering.py"
+        "tabs/clustering.py",
       ];
-      // Loaded if present (a 404 is fine: the app falls back to demo data).
-      const OPTIONAL_FILES = ["data/nutrition_data.csv"];
+      // Loaded if present (a 404 is fine): the CSV falls back to demo data, and the
+      // config falls back to Streamlit's default light theme.
+      const OPTIONAL_FILES = ["data/nutrition_data.csv", ".streamlit/config.toml"];
       // Packages installed in the browser. Do not list streamlit.
       const REQUIREMENTS = ["pandas", "numpy", "scikit-learn", "plotly"];
       // --------------------------------------------------------------------------

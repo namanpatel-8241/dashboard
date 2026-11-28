@@ -49,8 +49,9 @@ ALL_FEATURES = FDA_LABEL_FEATURES + OTHER_FEATURES
 RANDOM_STATE = 42
 
 # --- Theme colors (used by charts) -------------------------------------------
-COLOR_PRIMARY = "#3B6E8F"    # muted steel blue
-COLOR_SECONDARY = "#8FA9BA"  # soft blue-grey
-COLOR_ACCENT = "#C27C5A"     # muted terracotta
-COLOR_NEUTRAL = "#9AA5B1"
-COLOR_SEQUENCE = ["#3B6E8F", "#C27C5A", "#6B9080", "#8E7DBE", "#D4A84F", "#7A8B99", "#B5656B", "#5F8DA8"]
+COLOR_PRIMARY = "#4F5BD5"    # indigo
+COLOR_SECONDARY = "#A9B3F2"  # soft indigo
+COLOR_ACCENT = "#F08A5D"     # warm coral
+COLOR_NEUTRAL = "#94A3B8"    # slate
+COLOR_SEQUENCE = ["#4F5BD5", "#F08A5D", "#2BB5A0", "#A78BFA", "#F2C14E", "#64748B", "#E5707E", "#38BDF8"]
+DIVERGING = ["#4F5BD5", "#F4F6FB", "#F08A5D"]  # for heatmaps (low, mid, high)

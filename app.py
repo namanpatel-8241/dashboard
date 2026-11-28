@@ -9,10 +9,13 @@ from tabs import clustering, eda, model, overview
 st.set_page_config(page_title=config.APP_TITLE, page_icon="🥗", layout="wide")
 theme.apply_css()
 
-st.title(config.APP_TITLE)
-st.markdown(f'<div class="subtitle">{config.APP_SUBTITLE}</div>', unsafe_allow_html=True)
-
 df, is_demo = load_data()
+
+n_features = len([f for f in config.ALL_FEATURES if f in df.columns])
+chips = [(f"{len(df):,} records", ""), (f"{n_features} nutrients", ""), ("Binary outcome prediction", "")]
+if is_demo:
+    chips.append(("Demo data", "warn"))
+theme.hero(config.APP_TITLE, config.APP_SUBTITLE, chips)
 
 tab_overview, tab_eda, tab_model, tab_cluster = st.tabs(
     ["Overview", "Exploratory analysis", "Predictive model", "Clustering"]
