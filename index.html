@@ -28,7 +28,6 @@
         "config.py",
         "data_loader.py",
         "theme.py",
-        "tabs/__init__.py",
         "tabs/overview.py",
         "tabs/eda.py",
         "tabs/model.py",
@@ -46,7 +45,12 @@
       async function fetchText(path, required) {
         const res = await fetch(path, { cache: "no-cache" });
         if (!res.ok) {
-          if (required) throw new Error(`Could not load ${path} (HTTP ${res.status})`);
+          if (required) {
+            throw new Error(
+              `Could not load ${path} (HTTP ${res.status}). Check that this file exists in the repo ` +
+              `at the same path relative to index.html (and that it is not empty or git-ignored).`
+            );
+          }
           return null;
         }
         return res.text();
