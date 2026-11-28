@@ -1,32 +1,36 @@
-# Nutrients & Health Outcome Dashboard
+# Do FDA Label Nutrients Predict Health?
 
-Do the nutrients on the FDA Nutrition Facts label predict a health outcome well, or is there a better combination? This Streamlit dashboard walks through the project in four tabs:
+Interactive dashboard for the NHANES 2017–2018 project: do the 13 nutrients on the FDA label predict health
+outcomes (HbA1c, waist-to-height ratio) as well as other combinations of diet features?
 
-1. **Overview**: the question, approach, and data description
-2. **Exploratory analysis**: distributions, correlations, outcome differences
-3. **Predictive model**: FDA label features vs. all nutrients vs. a data-driven best subset (cross-validated)
-4. **Clustering**: k-means nutrient profiles and how outcome rates differ by cluster
-
-The app runs on synthetic demo data until you add your own.
+| Tab | Source notebook | Reads |
+|---|---|---|
+| Overview | `combining.ipynb`, `DATA_DICTIONARY.md` | `data/data_dictionary.csv`, `data/results/` |
+| Exploratory analysis | `eda_andrew.ipynb` | `data/analytic_cohort.csv` (computed live) |
+| Predictive model | `modeling.ipynb` | `data/results/*.csv` |
+| Clustering | exploratory (no clustering model in the notebooks yet) | `data/analytic_cohort.csv` (computed live) |
 
 ## Project layout
 
 ```
-index.html          # GitHub Pages launcher (stlite): lists the files to load
-.nojekyll           # tells GitHub Pages to serve files as-is
-app.py              # entry point, builds the four tabs
-config.py           # target column, feature lists, colors: edit this first
-data_loader.py      # loads data/nutrition_data.csv, or demo data if missing
-theme.py            # CSS + Plotly theme (light, subtle)
-tabs/
-  overview.py
-  eda.py
-  model.py
-  clustering.py
-data/               # put nutrition_data.csv here
-.streamlit/config.toml
-requirements.txt
+index.html            GitHub Pages launcher (stlite): lists every file to load
+app.py                entry point, builds the four tabs
+config.py             titles, colors, outcomes, cohort funnel numbers
+features.py           LABEL / HEURISTIC / POOL feature lists and discursive costs (copied from the notebooks)
+data_loader.py        loads the cohort, dictionary and results CSVs (None if missing)
+theme.py              CSS + Plotly theme
+tabs/                 one file per tab
+data/analytic_cohort.csv      YOU ADD: the final cohort from combining.ipynb (public NHANES data)
+data/data_dictionary.csv      column descriptions
+data/results/*.csv            modeling outputs (run export_results_cell.py to refresh)
+export_results_cell.py        paste at the end of modeling.ipynb
 ```
+
+## Refreshing results
+
+1. Paste `export_results_cell.py` as the last cell of `modeling.ipynb` and run it.
+2. Copy the generated `data/results/` files into the repo (full size curves come from this step).
+3. Save the cohort DataFrame from `combining.ipynb` as `data/analytic_cohort.csv`.
 
 ## Run locally
 
@@ -35,11 +39,9 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Use your own data
+## When you add a file
 
-1. Save your dataset as `data/nutrition_data.csv`.
-2. In `config.py`, set `TARGET` to your binary outcome column and edit `FDA_LABEL_FEATURES` / `OTHER_FEATURES` to match your column names. Missing columns are skipped automatically.
-3. Search the code for `TODO` to find the text placeholders (data source, takeaways, interpretation).
+stlite only loads files listed in `index.html`. Add new `.py` files to `APP_FILES` and new data files to `OPTIONAL_FILES`.
 
 ## Deploy on GitHub Pages (github.io)
 

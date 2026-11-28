@@ -26,6 +26,7 @@
       const APP_FILES = [
         "app.py",
         "config.py",
+        "features.py",
         "data_loader.py",
         "theme.py",
         "tabs/overview.py",
@@ -33,11 +34,25 @@
         "tabs/model.py",
         "tabs/clustering.py",
       ];
-      // Loaded if present (a 404 is fine): the CSV falls back to demo data, and the
+      // Loaded if present (a 404 is fine): a missing cohort file shows an empty state, and the
       // config falls back to Streamlit's default light theme.
-      const OPTIONAL_FILES = ["data/nutrition_data.csv", ".streamlit/config.toml"];
+      const OPTIONAL_FILES = [
+        "data/analytic_cohort.csv",
+        "data/data_dictionary.csv",
+        "data/results/hba1c_models.csv",
+        "data/results/hba1c_selected.csv",
+        "data/results/hba1c_dropone.csv",
+        "data/results/hba1c_size_curve.csv",
+        "data/results/whtr_models.csv",
+        "data/results/whtr_frontier.csv",
+        "data/results/whtr_selected.csv",
+        "data/results/whtr_nested_knee.csv",
+        "data/results/whtr_size_curve.csv",
+        "data/results/outcome_criteria.csv",
+        ".streamlit/config.toml",
+      ];
       // Packages installed in the browser. Do not list streamlit.
-      const REQUIREMENTS = ["pandas", "numpy", "scikit-learn", "plotly"];
+      const REQUIREMENTS = ["pandas", "numpy", "scikit-learn", "scipy", "plotly"];
       // --------------------------------------------------------------------------
 
       const status = document.getElementById("status");

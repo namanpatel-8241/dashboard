@@ -2,19 +2,22 @@
 import streamlit as st
 
 import config
+import features
 import theme
-from data_loader import load_data
+from data_loader import load_cohort, load_dictionary
 from tabs import clustering, eda, model, overview
 
 st.set_page_config(page_title=config.APP_TITLE, page_icon="🥗", layout="wide")
 theme.apply_css()
 
-df, is_demo = load_data()
+df = load_cohort()
+dictionary = load_dictionary()
 
-n_features = len([f for f in config.ALL_FEATURES if f in df.columns])
-chips = [(f"{len(df):,} records", ""), (f"{n_features} nutrients", ""), ("Binary outcome prediction", "")]
-if is_demo:
-    chips.append(("Demo data", "warn"))
+n = len(df) if df is not None else config.COHORT_FLOW[-1][1]
+chips = [(f"{n:,} adults", ""), ("NHANES 2017–2018", ""), (f"{len(features.POOL)} candidate features", ""),
+         ("2 outcomes", "")]
+if df is None:
+    chips.append(("Cohort file not added", "warn"))
 theme.hero(config.APP_TITLE, config.APP_SUBTITLE, chips)
 
 tab_overview, tab_eda, tab_model, tab_cluster = st.tabs(
@@ -22,10 +25,10 @@ tab_overview, tab_eda, tab_model, tab_cluster = st.tabs(
 )
 
 with tab_overview:
-    overview.render(df, is_demo)
+    overview.render(df, dictionary)
 with tab_eda:
     eda.render(df)
 with tab_model:
-    model.render(df)
+    model.render()
 with tab_cluster:
     clustering.render(df)

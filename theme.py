@@ -24,7 +24,7 @@ _layout = dict(
     colorway=config.COLOR_SEQUENCE,
     xaxis=_axis,
     yaxis=_axis,
-    margin=dict(l=16, r=36, t=48, b=36),
+    margin=dict(l=16, r=36, t=48, b=52),
     title=dict(font=dict(size=15, color="#0F172A"), x=0.02, xanchor="left"),
     legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h", y=1.02, x=0, yanchor="bottom", title=dict(text="")),
     hoverlabel=dict(bgcolor="white", bordercolor="#E7ECF3", font=dict(family=FONT, color="#0F172A", size=12)),
@@ -136,6 +136,17 @@ div[data-testid="stAlert"] { border-radius: 14px; }
 div[data-baseweb="select"] > div { border-radius: 10px; background: var(--card); border-color: var(--line); }
 div[data-testid="stRadio"] label p { font-size: .92rem; }
 
+/* Info cards */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1.3rem;
+  box-shadow: var(--shadow); height: 100%;
+}
+.card-title { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.card-big { color: var(--ink); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin: .25rem 0 .3rem; line-height: 1.2; }
+.card-body { color: var(--text); font-size: .93rem; line-height: 1.5; }
+.card-body ul { padding-left: 1.1rem; margin: .3rem 0 0; }
+.tag-good { color: #0F8F7E; } .tag-bad { color: #C2410C; } .tag-mid { color: var(--muted); }
+
 /* Callout */
 .note {
   background: #EEF1FF; border: 1px solid #DCE2FF; border-left: 4px solid var(--primary);
@@ -159,6 +170,19 @@ def hero(title: str, subtitle: str, chips: list[tuple[str, str]] | None = None) 
         f'<div class="chips">{chip_html}</div></div>',
         unsafe_allow_html=True,
     )
+
+
+def card(title: str, big: str = "", body: str = "") -> None:
+    """A small white info card. big/body accept simple HTML."""
+    big_html = f'<div class="card-big">{big}</div>' if big else ""
+    body_html = f'<div class="card-body">{body}</div>' if body else ""
+    st.markdown(f'<div class="card"><div class="card-title">{title}</div>{big_html}{body_html}</div>',
+                unsafe_allow_html=True)
+
+
+def empty_state(title: str, body: str) -> None:
+    """Shown when a data file for a tab hasn't been added yet."""
+    note(f"<b>{title}</b><br>{body}")
 
 
 def note(text: str) -> None:
